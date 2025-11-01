@@ -3,7 +3,7 @@ package ca.qc.cmaisonneuve.amp.tp1.catalogue.arbre;
 import ca.qc.cmaisonneuve.amp.tp1.catalogue.Chanson;
 
 class Noeud {
-    private final Chanson chanson;
+    private Chanson chanson;
     private Noeud gauche;
     private Noeud droite;
 
@@ -21,6 +21,10 @@ class Noeud {
 
     public Noeud getDroite() {
         return droite;
+    }
+
+    public void setChanson(Chanson chanson) {
+        this.chanson = chanson;
     }
 
     public void setGauche(Noeud gauche) {
