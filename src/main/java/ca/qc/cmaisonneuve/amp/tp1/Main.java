@@ -24,7 +24,8 @@ public class Main {
                 case 1 -> ajouterChanson(scanner, catalogue);
                 case 2 -> supprimerParDuree(scanner, catalogue);
                 case 3 -> afficherCatalogue(scanner, catalogue);
-                case 4 -> ajouterChansonsAleatoires(scanner, catalogue);
+                case 4 -> rechercherParDuree(scanner, catalogue);
+                case 9 -> ajouterChansonsAleatoires(scanner, catalogue);
                 case 0 -> System.out.println("Au revoir !");
                 default -> System.out.println("Choix invalide.");
             }
@@ -47,9 +48,10 @@ public class Main {
     private static void afficherMenu() {
         System.out.println("\n--- MENU ---");
         System.out.println("1. Ajouter une chanson");
-        System.out.println("2. Supprimer toutes les chansons d'une durée spécifique");
+        System.out.println("2. Supprimer une chanson d'une durée spécifique");
         System.out.println("3. Afficher les chansons (ordre croissant ou décroissant)");
-        System.out.println("4. Ajouter des chansons aléatoires");
+        System.out.println("4. Rechercher une chanson par durée");
+        System.out.println("9. Ajouter des chansons aléatoires");
         System.out.println("0. Quitter");
         System.out.print("Votre choix : ");
     }
@@ -81,6 +83,19 @@ public class Main {
         } else {
             catalogue.afficher(Ordre.DECROISSANT);
         }
+    }
+
+    private static void rechercherParDuree(Scanner scanner, Catalogue catalogue) {
+        System.out.print("Durée de la chanson (en secondes) ? ");
+        int duree = scanner.nextInt();
+        scanner.nextLine();
+
+        Chanson chanson = catalogue.rechercher(duree);
+
+        System.out.println(chanson != null
+                ? "Chanson trouvée : %s par %s (%d secondes)".formatted(chanson.titre(), chanson.artiste(),
+                        chanson.duree())
+                : "Aucune chanson trouvée!");
     }
 
     private static void ajouterChansonsAleatoires(Scanner scanner, Catalogue catalogue) {
