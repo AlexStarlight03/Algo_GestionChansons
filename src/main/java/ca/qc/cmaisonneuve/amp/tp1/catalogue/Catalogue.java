@@ -27,7 +27,7 @@ public interface Catalogue {
     /**
      * Supprime une chanson du catalogue. Dans le cas présent, les titres et les
      * artistes importent peu; c'est vraiment la durée qui nous intéresse. Ainsi,
-     * cette méthode permet de supprimer toutes les chansons qui ont la durée
+     * cette méthode permet de supprimer la premiere chanson avec la
      * spécifiée, par exemple pour les cas où une durée n'est plus requise.
      * 
      * @param duree
